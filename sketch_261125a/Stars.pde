@@ -15,6 +15,7 @@ Star() {
 void display() {
   // made the star a small white dot at a random location on the screen
   fill(255);
+  noStroke();
   ellipse(x, y, size, size);
 }
 }

@@ -6,9 +6,14 @@ Player player;
 ArrayList<Asteroid> asteroids;
 // tracks game state to see if it is over
 boolean gameOver = false;
+// tracks score and gives target points to win game
+int score = 0;
+int points = 20;
+// planet that appears once score = points
+Planet planet;
 
 void setup() {
-  // sets canvas size, generates 50 background stars, and initializes player and asteroid arraylist
+  // sets canvas size, generates 50 background stars, and initializes player and asteroid arraylist, and planet
   size(400, 400);
   stars = new ArrayList<Star>();
   for(int i = 0; i < 50; i++) {
@@ -17,6 +22,8 @@ void setup() {
   player = new Player();
   
   asteroids = new ArrayList<Asteroid>();
+  
+  planet = new Planet();
 }
 
 void draw() {
@@ -36,16 +43,27 @@ void draw() {
     a.display();
     if(gameOver == false) {
     a.update();
-    if(a.checkCollision(player)) {
+    if(a.checkCollision(player) && score < points) {
       gameOver = true;
     }
     if(a.isOffScreen()) {
+      if(a.isOffScreen() && gameOver == false && score < points) {
+        score++;
+      }
       asteroids.remove(i);
     }
     }
   }
   // keeps spawning new asteroids only while the game is active
   asteroidTimer();
+  // displays the current score in the top left
+  fill(255);
+  text("Score " + score, 15, 25);
+  // displays and moves the planet once the score is equal to the points goal
+  if(score >= points) {
+     planet.update();
+     planet.display();
+   }
 }
 
 void keyPressed() {
@@ -65,7 +83,7 @@ void keyReleased() {
 
 void asteroidTimer() {
   // uses framecount modulo 120 to spawn a wave of 3 meteors every couple seconds after the game has started
-  if(player.gameStarted && frameCount % 120 == 0 && gameOver == false) {
+  if(player.gameStarted && frameCount % 120 == 0 && gameOver == false && score < points) {
     for(int i = 0; i < 3; i++) {
     asteroids.add(new Asteroid());
     }
