@@ -8,7 +8,7 @@ ArrayList<Asteroid> asteroids;
 boolean gameOver = false;
 // tracks score and gives target points to win game
 int score = 0;
-int points = 20;
+int points = 45;
 // planet that appears once score = points
 Planet planet;
 
@@ -64,6 +64,13 @@ void draw() {
      planet.update();
      planet.display();
    }
+   // displays the reset text prompt right after loss, or after the planet finshes arriving after win
+   if(gameOver == true || score >= points && planet.planetX <= width - 60) {
+     fill(255);
+     stroke(0);
+     strokeWeight(1);
+     text("Press R to reset", 150, 200);
+   }
 }
 
 void keyPressed() {
@@ -71,6 +78,10 @@ void keyPressed() {
   if(key == ' ' && gameOver == false) {
     player.spaceBarHeld = true;
     player.gameStarted = true;
+  }
+  // allows pressing R to restart once the player has lost or the planet had stopped after winning
+  if((key == 'r' || key == 'R') && (gameOver == true || (score >= points && planet.planetX <= width - 60))) {
+    resetGame();
   }
 }
 
@@ -88,4 +99,13 @@ void asteroidTimer() {
     asteroids.add(new Asteroid());
     }
   }
+}
+
+void resetGame() {
+  // resets score, game state, asteroids, player, and planet back to starting values
+  score = 0;
+  gameOver = false;
+  asteroids.clear();
+  player = new Player();
+  planet = new Planet();
 }
