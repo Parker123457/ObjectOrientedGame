@@ -105,6 +105,8 @@ void resetGame() {
   // resets score, game state, asteroids, player, and planet back to starting values
   score = 0;
   gameOver = false;
+  // ArrayList.clear() method for resetting asteroids from W3Schools reference:
+  // https://www.w3schools.com/java/ref_arraylist_clear.asp 
   asteroids.clear();
   player = new Player();
   planet = new Planet();
